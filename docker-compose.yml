@@ -1,9 +1,16 @@
-version: '3.8'
-
 services:
-  frontend:
-    image: ghcr.io/alxiw/punkvue:latest
-    container_name: punkvue_frontend
+  punkvue:
+    # For local development, use `build: .`.
+    # On VPS, comment out `build` and uncomment `image` (built by GitHub Actions).
+    build: .
+    # image: ghcr.io/alxiw/punkvue:${IMAGE_TAG:-latest}
+    container_name: punkvue
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:80"
+    networks:
+      - punknet
+
+networks:
+  punknet:
+    external: true
